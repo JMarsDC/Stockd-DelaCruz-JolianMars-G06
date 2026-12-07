@@ -58,5 +58,11 @@
   {% endfor %}
 
   {% block content %}{% endblock %}
+  <script>
+    document.addEventListener("submit", function (event) {
+      var button = event.target.querySelector("button[type=submit]");
+      if (button) { button.disabled = true; }
+    });
+  </script>
 </body>
 </html>
