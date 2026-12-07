@@ -24,6 +24,9 @@ Django (templates), PostgreSQL on Supabase, Python <version>
    `python -m venv .venv` then `.venv\Scripts\activate`
 3. Install packages: `pip install -r requirements.txt`
 4. Create a `.env` file next to `manage.py`:
+   SECRET_KEY=<any long random string>
+   DEBUG=True
+   ALLOWED_HOSTS=127.0.0.1,localhost
    DB_NAME=postgres
    DB_USER=<supabase user>
    DB_PASSWORD=<supabase password>
@@ -33,6 +36,15 @@ Django (templates), PostgreSQL on Supabase, Python <version>
 6. Create an admin: `python manage.py createsuperuser`, then set its role to
    admin in /django-admin/
 7. Start the server: `python manage.py runserver`
+
+## Running the tests
+With the virtual environment active and `.env` filled in:
+
+    python manage.py test
+
+Django creates a temporary test database, runs all tests (inventory and
+accounts), and removes it. The output should end with `OK`.
+To run one app only: `python manage.py test inventory`.
 
 ## Git workflow
 main (stable) <- develop (integration) <- feature/<name> branches, merged by pull request.
