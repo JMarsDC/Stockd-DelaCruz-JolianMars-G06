@@ -1,13 +1,27 @@
 {% extends "base.html" %}
-{% block title %}Edit Profile{% endblock %}
+{% block title %}Edit profile{% endblock %}
 {% block content %}
-<div class="container">
-  <h2>Edit Profile</h2>
-  <form method="post">
+<a class="back-link" href="{% url 'profile' %}">
+  <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-left"></use></svg>Back to profile
+</a>
+<div class="page-head">
+  <div>
+    <span class="eyebrow"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-user"></use></svg>Account</span>
+    <h1>Edit profile</h1>
+    <p class="subtitle">Update your name, email and contact number.</p>
+  </div>
+</div>
+
+<div class="card card-pad card-narrow">
+  <form method="post" class="form">
     {% csrf_token %}
-    {{ form.as_p }}
-    <button class="btn" type="submit">Save</button>
-    <a href="{% url 'profile' %}">Cancel</a>
+    {% include "partials/form_fields.html" with form=form %}
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">
+        <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Save changes
+      </button>
+      <a class="btn btn-ghost" href="{% url 'profile' %}">Cancel</a>
+    </div>
   </form>
 </div>
 {% endblock %}

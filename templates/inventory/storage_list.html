@@ -1,30 +1,55 @@
 {% extends "base.html" %}
-{% block title %}My Storages{% endblock %}
+{% block title %}My storages{% endblock %}
 {% block content %}
-<div class="container wide">
-  <div class="row">
-    <h2>My Storages</h2>
-    <a class="btn" href="{% url 'storage_create' %}">+ New Storage</a>
+<div class="page-head">
+  <div>
+    <span class="eyebrow"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-shelves"></use></svg>Inventory</span>
+    <h1>My storages</h1>
+    <p class="subtitle">Every place you keep stock, with how many items are inside.</p>
   </div>
-  {% if storages %}
-    <table>
-      <thead><tr><th>Name</th><th>Type</th><th>Items</th><th>Actions</th></tr></thead>
-      <tbody>
-      {% for s in storages %}
-        <tr>
-          <td><a href="{% url 'storage_detail' s.pk %}">{{ s.name }}</a></td>
-          <td>{{ s.get_storage_type_display }}</td>
-          <td>{{ s.item_count }}</td>
-          <td class="actions">
-            <a href="{% url 'storage_edit' s.pk %}">Edit</a>
-            <a href="{% url 'storage_delete' s.pk %}">Delete</a>
-          </td>
-        </tr>
-      {% endfor %}
-      </tbody>
-    </table>
-  {% else %}
-    <p class="empty">No storage yet. Create your first storage to start adding items.</p>
-  {% endif %}
+  <div class="head-actions">
+    <a class="btn btn-primary" href="{% url 'storage_create' %}">
+      <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>New storage
+    </a>
+  </div>
 </div>
+
+{% if storages %}
+  <div class="storage-grid">
+    {% for s in storages %}
+      <article class="card storage-card">
+        <div class="top">
+          {% include "partials/storage_icon.html" with type=s.storage_type %}
+          <div class="tools">
+            <a class="icon-btn" href="{% url 'storage_edit' s.pk %}" title="Edit" aria-label="Edit {{ s.name }}">
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#i-pencil"></use></svg>
+            </a>
+            <a class="icon-btn is-danger" href="{% url 'storage_delete' s.pk %}" title="Delete" aria-label="Delete {{ s.name }}">
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#i-trash"></use></svg>
+            </a>
+          </div>
+        </div>
+        <div>
+          <h2><a href="{% url 'storage_detail' s.pk %}">{{ s.name }}</a></h2>
+          <p class="subtitle" style="margin-top:2px">{{ s.get_storage_type_display }}</p>
+        </div>
+        <div class="foot">
+          <span><span class="count">{{ s.item_count }}</span> item{{ s.item_count|pluralize }}</span>
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="card">
+    <div class="empty">
+      <span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="#i-shelves"></use></svg></span>
+      <strong>No storage yet</strong>
+      <span>Create your first storage to start adding items.</span>
+      <a class="btn btn-primary" href="{% url 'storage_create' %}">
+        <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>New storage
+      </a>
+    </div>
+  </div>
+{% endif %}
 {% endblock %}

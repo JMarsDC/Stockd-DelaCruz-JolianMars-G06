@@ -1,13 +1,27 @@
 {% extends "base.html" %}
-{% block title %}{{ mode }} Storage{% endblock %}
+{% block title %}{{ mode }} storage{% endblock %}
 {% block content %}
-<div class="container">
-  <h2>{{ mode }} Storage</h2>
-  <form method="post">
+<a class="back-link" href="{% url 'storage_list' %}">
+  <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-left"></use></svg>Back to storages
+</a>
+<div class="page-head">
+  <div>
+    <span class="eyebrow"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-shelves"></use></svg>Inventory</span>
+    <h1>{{ mode }} storage</h1>
+    <p class="subtitle">{% if mode == "Create" %}Add a place where you keep stock.{% else %}Update this storage's details.{% endif %}</p>
+  </div>
+</div>
+
+<div class="card card-pad card-narrow">
+  <form method="post" class="form">
     {% csrf_token %}
-    {{ form.as_p }}
-    <button class="btn" type="submit">Save</button>
-    <a href="{% url 'storage_list' %}">Cancel</a>
+    {% include "partials/form_fields.html" with form=form %}
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">
+        <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Save storage
+      </button>
+      <a class="btn btn-ghost" href="{% url 'storage_list' %}">Cancel</a>
+    </div>
   </form>
 </div>
 {% endblock %}

@@ -1,13 +1,16 @@
 {% extends "base.html" %}
-{% block title %}Delete Item{% endblock %}
+{% block title %}Delete item{% endblock %}
 {% block content %}
-<div class="container">
-  <h2>Delete item?</h2>
+<div class="card card-pad confirm">
+  <span class="warn-icon"><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></span>
+  <h1 style="font-size:1.5rem">Delete item?</h1>
   <p>Delete <strong>{{ item.name }}</strong> from {{ item.storage.name }}? This cannot be undone.</p>
-  <form method="post">
+  <form method="post" class="form-actions">
     {% csrf_token %}
-    <button class="btn danger" type="submit">Yes, delete</button>
-    <a href="{% url 'storage_detail' item.storage.pk %}">Cancel</a>
+    <a class="btn btn-ghost" href="{% url 'storage_detail' item.storage.pk %}">Cancel</a>
+    <button class="btn btn-danger" type="submit">
+      <svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>Yes, delete
+    </button>
   </form>
 </div>
 {% endblock %}

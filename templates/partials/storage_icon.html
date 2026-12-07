@@ -1,0 +1,13 @@
+{% comment %}
+  Icon tile for a storage type.
+  Usage: {% include "partials/storage_icon.html" with type=storage.storage_type size="lg" %}
+{% endcomment %}
+<span class="type-icon{% if size == 'lg' %} is-lg{% endif %}" aria-hidden="true">
+  <svg class="icon">
+    {% if type == "pantry" %}<use href="#i-jar"></use>
+    {% elif type == "fridge" %}<use href="#i-fridge"></use>
+    {% elif type == "freezer" %}<use href="#i-snow"></use>
+    {% elif type == "shelf" %}<use href="#i-shelf"></use>
+    {% else %}<use href="#i-box"></use>{% endif %}
+  </svg>
+</span>

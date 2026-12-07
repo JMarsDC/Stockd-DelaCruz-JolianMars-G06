@@ -1,32 +1,94 @@
 {% extends "base.html" %}
-{% block title %}Customer Dashboard{% endblock %}
+{% block title %}Dashboard{% endblock %}
 {% block content %}
-<div class="container wide">
-  <h2>Customer Dashboard</h2>
-  <p>Welcome, {{ user.first_name|default:user.username }}.</p>
-  <p><strong>{{ storage_count }}</strong> storage(s) &middot; <strong>{{ item_count }}</strong> item(s)</p>
-
-  <div class="row">
-    <h3>Your storages</h3>
-    <a class="btn" href="{% url 'storage_create' %}">+ New Storage</a>
+<div class="page-head">
+  <div>
+    <span class="eyebrow"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-grid"></use></svg>Dashboard</span>
+    <h1>Hi, {{ user.first_name|default:user.username }}</h1>
+    <p class="subtitle">Here is what's in stock right now.</p>
   </div>
-  {% for s in recent_storages %}
-    <p><a href="{% url 'storage_detail' s.pk %}">{{ s.name }}</a></p>
-  {% empty %}
-    <p class="empty">No storage yet.</p>
-  {% endfor %}
-  <p><a href="{% url 'storage_list' %}">View all storages</a></p>
+  <div class="head-actions">
+    <a class="btn btn-primary" href="{% url 'storage_create' %}">
+      <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>New storage
+    </a>
+  </div>
+</div>
 
-  <h3>Expiring within 7 days</h3>
-  {% for item in expiring_items %}
-    <p>
-      {{ item.name }} in {{ item.storage.name }} &mdash; {{ item.expiry_date|date:"M d, Y" }}
-      {% if item.is_expired %}<span class="badge expired">Expired</span>{% endif %}
-    </p>
-  {% empty %}
-    <p>Nothing is expiring soon.</p>
-  {% endfor %}
+<div class="stats">
+  <div class="card stat is-dark">
+    <span class="stat-icon"><svg class="icon" aria-hidden="true"><use href="#i-shelves"></use></svg></span>
+    <div>
+      <div class="stat-value">{{ storage_count }}</div>
+      <div class="stat-label">Storage{{ storage_count|pluralize }}</div>
+    </div>
+  </div>
+  <div class="card stat">
+    <span class="stat-icon"><svg class="icon" aria-hidden="true"><use href="#i-crate"></use></svg></span>
+    <div>
+      <div class="stat-value">{{ item_count }}</div>
+      <div class="stat-label">Item{{ item_count|pluralize }} tracked</div>
+    </div>
+  </div>
+</div>
 
-  <p><a href="{% url 'profile' %}">My Profile</a></p>
+<div class="grid-2">
+  <section class="card">
+    <div class="panel-head">
+      <h2><svg class="icon" aria-hidden="true"><use href="#i-shelves"></use></svg>Recent storages</h2>
+      <a href="{% url 'storage_list' %}">View all</a>
+    </div>
+    {% if recent_storages %}
+      <ul class="list">
+        {% for s in recent_storages %}
+          <li>
+            <a class="list-row" href="{% url 'storage_detail' s.pk %}">
+              {% include "partials/storage_icon.html" with type=s.storage_type %}
+              <span class="grow">
+                <span class="title">{{ s.name }}</span>
+                <span class="sub">{{ s.get_storage_type_display }}</span>
+              </span>
+              <svg class="icon chev" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <div class="empty is-compact">
+        <span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="#i-shelves"></use></svg></span>
+        <strong>No storage yet</strong>
+        <span>Add a fridge, freezer or shelf to start.</span>
+        <a class="btn btn-soft" href="{% url 'storage_create' %}">
+          <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>New storage
+        </a>
+      </div>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <div class="panel-head">
+      <h2><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>Expiring within 7 days</h2>
+    </div>
+    {% if expiring_items %}
+      <ul class="list">
+        {% for item in expiring_items %}
+          <li>
+            <a class="list-row" href="{% url 'storage_detail' item.storage.pk %}">
+              <span class="grow">
+                <span class="title">{{ item.name }}</span>
+                <span class="sub">{{ item.storage.name }} · {{ item.expiry_date|date:"M d, Y" }}</span>
+              </span>
+              {% include "partials/expiry_badge.html" with item=item %}
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <div class="empty is-compact">
+        <span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg></span>
+        <strong>All fresh</strong>
+        <span>Nothing is expiring soon.</span>
+      </div>
+    {% endif %}
+  </section>
 </div>
 {% endblock %}
