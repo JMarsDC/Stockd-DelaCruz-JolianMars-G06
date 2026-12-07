@@ -1,13 +1,19 @@
 {% extends "base.html" %}
-{% block title %}Register{% endblock %}
+{% block title %}Create account{% endblock %}
 {% block content %}
-<div class="container">
-  <h2>Create Account</h2>
-  <form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button class="btn" type="submit">Register</button>
-  </form>
-  <p>Already have an account? <a href="{% url 'login' %}">Login</a></p>
+<div class="auth card">
+  {% include "partials/auth_art.html" %}
+  <div class="auth-form">
+    <h1>Create your account</h1>
+    <p class="subtitle">It takes less than a minute.</p>
+    <form method="post" class="form">
+      {% csrf_token %}
+      {% include "partials/form_fields.html" with form=form %}
+      <button class="btn btn-primary btn-block" type="submit">
+        <svg class="icon" aria-hidden="true"><use href="#i-user-plus"></use></svg>Create account
+      </button>
+    </form>
+    <p class="auth-switch">Already have an account? <a href="{% url 'login' %}">Log in</a></p>
+  </div>
 </div>
 {% endblock %}

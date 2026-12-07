@@ -1,0 +1,13 @@
+{% comment %}Left brand panel for the login and register pages.{% endcomment %}
+<div class="auth-art">
+  <a class="brand" href="{% url 'login' %}">{% include "partials/logo.html" %}<span>Stockd</span></a>
+  <div>
+    <h2>Know what's on your shelves before it expires.</h2>
+    <ul class="points">
+      <li><svg class="icon" aria-hidden="true"><use href="#i-shelves"></use></svg>Organize every fridge, freezer and shelf</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>Get flagged items 7 days before they expire</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>Your stock stays private to your account</li>
+    </ul>
+  </div>
+  <svg class="icon shelf-art" aria-hidden="true"><use href="#i-shelf"></use></svg>
+</div>

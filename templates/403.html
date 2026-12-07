@@ -1,9 +1,13 @@
 {% extends "base.html" %}
 {% block title %}Access denied{% endblock %}
 {% block content %}
-<div class="container">
-  <h2>Access denied</h2>
+<div class="card error-page">
+  <div class="code">403</div>
+  <span class="empty-icon"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-lock"></use></svg></span>
+  <h1 style="font-size:1.5rem">Access denied</h1>
   <p>Your account does not have permission to open this page.</p>
-  <a class="btn" href="{% url 'dashboard' %}">Back to dashboard</a>
+  <a class="btn btn-primary" href="{% url 'dashboard' %}">
+    <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>Back to dashboard
+  </a>
 </div>
 {% endblock %}

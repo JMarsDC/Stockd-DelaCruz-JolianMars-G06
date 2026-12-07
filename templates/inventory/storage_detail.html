@@ -1,58 +1,99 @@
 {% extends "base.html" %}
 {% block title %}{{ storage.name }}{% endblock %}
 {% block content %}
-<div class="container wide">
-  <div class="row">
-    <h2>{{ storage.name }}</h2>
-    {% if is_owner %}
-      <span>
-        <a class="btn" href="{% url 'storage_edit' storage.pk %}">Edit</a>
-        <a class="btn danger" href="{% url 'storage_delete' storage.pk %}">Delete</a>
-      </span>
-    {% endif %}
-  </div>
-  <p>{{ storage.get_storage_type_display }} &middot; Owner: {{ storage.owner.username }}</p>
-  {% if storage.description %}<p>{{ storage.description }}</p>{% endif %}
+<a class="back-link" href="{% if is_owner %}{% url 'storage_list' %}{% else %}{% url 'all_storages' %}{% endif %}">
+  <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-left"></use></svg>Back to storages
+</a>
 
-  <div class="row">
-    <h3>Items</h3>
+<div class="page-head">
+  <div style="display:flex;gap:16px;align-items:center">
+    {% include "partials/storage_icon.html" with type=storage.storage_type size="lg" %}
+    <div>
+      <h1>{{ storage.name }}</h1>
+      <div class="chips">
+        <span class="chip">{{ storage.get_storage_type_display }}</span>
+        <span class="chip"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-user"></use></svg>{{ storage.owner.username }}</span>
+        <span class="chip"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-crate"></use></svg>{{ items|length }} item{{ items|length|pluralize }}</span>
+      </div>
+    </div>
+  </div>
+  {% if is_owner %}
+    <div class="head-actions">
+      <a class="btn btn-ghost" href="{% url 'storage_edit' storage.pk %}">
+        <svg class="icon" aria-hidden="true"><use href="#i-pencil"></use></svg>Edit
+      </a>
+      <a class="btn btn-danger-ghost" href="{% url 'storage_delete' storage.pk %}">
+        <svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>Delete
+      </a>
+    </div>
+  {% endif %}
+</div>
+
+{% if storage.description %}
+  <p class="subtitle" style="margin:-12px 0 24px;max-width:70ch">{{ storage.description }}</p>
+{% endif %}
+
+<section class="card">
+  <div class="panel-head">
+    <h2><svg class="icon" aria-hidden="true"><use href="#i-crate"></use></svg>Items</h2>
     {% if is_owner %}
-      <a class="btn" href="{% url 'item_add' storage.pk %}">+ Add Item</a>
+      <a class="btn btn-primary" href="{% url 'item_add' storage.pk %}">
+        <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>Add item
+      </a>
     {% endif %}
   </div>
 
   {% if items %}
-    <table>
-      <thead>
-        <tr>
-          <th>Item</th><th>Quantity</th><th>Expiry</th>
-          {% if is_owner %}<th>Actions</th>{% endif %}
-        </tr>
-      </thead>
-      <tbody>
-      {% for item in items %}
-        <tr>
-          <td>{{ item.name }}{% if item.notes %}<br><small>{{ item.notes }}</small>{% endif %}</td>
-          <td>{{ item.quantity|floatformat:"-2" }} {{ item.get_unit_display }}</td>
-          <td>
-            {% if item.expiry_date %}{{ item.expiry_date|date:"M d, Y" }}{% else %}&mdash;{% endif %}
-            {% if item.is_expired %}<span class="badge expired">Expired</span>
-            {% elif item.is_expiring_soon %}<span class="badge soon">Expiring soon</span>{% endif %}
-          </td>
-          {% if is_owner %}
-          <td class="actions">
-            <a href="{% url 'item_edit' item.pk %}">Edit</a>
-            <a href="{% url 'item_delete' item.pk %}">Delete</a>
-          </td>
-          {% endif %}
-        </tr>
-      {% endfor %}
-      </tbody>
-    </table>
+    <div class="table-wrap">
+      <table class="table stack">
+        <thead>
+          <tr>
+            <th>Item</th><th>Quantity</th><th>Expiry</th>
+            {% if is_owner %}<th><span class="sr-only">Actions</span></th>{% endif %}
+          </tr>
+        </thead>
+        <tbody>
+        {% for item in items %}
+          <tr{% if item.is_expired %} class="is-expired"{% endif %}>
+            <td class="cell-first">
+              <strong>{{ item.name }}</strong>
+              {% if item.notes %}<span class="note">{{ item.notes }}</span>{% endif %}
+            </td>
+            <td data-label="Quantity" class="num">{{ item.quantity|floatformat:"-2" }} {{ item.get_unit_display }}</td>
+            <td data-label="Expiry">
+              <span class="expiry">
+                {% if item.expiry_date %}{{ item.expiry_date|date:"M d, Y" }}{% else %}<span class="subtitle" style="margin:0">No date</span>{% endif %}
+                {% include "partials/expiry_badge.html" with item=item %}
+              </span>
+            </td>
+            {% if is_owner %}
+              <td>
+                <div class="row-actions">
+                  <a class="icon-btn" href="{% url 'item_edit' item.pk %}" title="Edit" aria-label="Edit {{ item.name }}">
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="#i-pencil"></use></svg>
+                  </a>
+                  <a class="icon-btn is-danger" href="{% url 'item_delete' item.pk %}" title="Delete" aria-label="Delete {{ item.name }}">
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="#i-trash"></use></svg>
+                  </a>
+                </div>
+              </td>
+            {% endif %}
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
   {% else %}
-    <p class="empty">No items in this storage yet.</p>
+    <div class="empty">
+      <span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="#i-crate"></use></svg></span>
+      <strong>No items yet</strong>
+      <span>No items in this storage yet.</span>
+      {% if is_owner %}
+        <a class="btn btn-primary" href="{% url 'item_add' storage.pk %}">
+          <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>Add item
+        </a>
+      {% endif %}
+    </div>
   {% endif %}
-
-  <a href="{% url 'storage_list' %}">&larr; Back to storages</a>
-</div>
+</section>
 {% endblock %}

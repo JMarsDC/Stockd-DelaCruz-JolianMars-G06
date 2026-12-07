@@ -1,14 +1,29 @@
 {% extends "base.html" %}
-{% block title %}{{ mode }} Item{% endblock %}
+{% block title %}{{ mode }} item{% endblock %}
 {% block content %}
-<div class="container">
-  <h2>{{ mode }} Item</h2>
-  <p>Storage: <strong>{{ storage.name }}</strong></p>
-  <form method="post">
+<a class="back-link" href="{% url 'storage_detail' storage.pk %}">
+  <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-left"></use></svg>Back to {{ storage.name }}
+</a>
+<div class="page-head">
+  <div style="display:flex;gap:16px;align-items:center">
+    {% include "partials/storage_icon.html" with type=storage.storage_type size="lg" %}
+    <div>
+      <span class="eyebrow">{{ storage.name }}</span>
+      <h1>{{ mode }} item</h1>
+    </div>
+  </div>
+</div>
+
+<div class="card card-pad card-narrow">
+  <form method="post" class="form">
     {% csrf_token %}
-    {{ form.as_p }}
-    <button class="btn" type="submit">Save</button>
-    <a href="{% url 'storage_detail' storage.pk %}">Cancel</a>
+    {% include "partials/form_fields.html" with form=form %}
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">
+        <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Save item
+      </button>
+      <a class="btn btn-ghost" href="{% url 'storage_detail' storage.pk %}">Cancel</a>
+    </div>
   </form>
 </div>
 {% endblock %}

@@ -1,9 +1,13 @@
 {% extends "base.html" %}
 {% block title %}Page not found{% endblock %}
 {% block content %}
-<div class="container">
-  <h2>Page not found</h2>
+<div class="card error-page">
+  <div class="code">404</div>
+  <span class="empty-icon"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-compass"></use></svg></span>
+  <h1 style="font-size:1.5rem">Page not found</h1>
   <p>This page does not exist, or it belongs to another account.</p>
-  <a class="btn" href="{% url 'dashboard' %}">Back to dashboard</a>
+  <a class="btn btn-primary" href="{% url 'dashboard' %}">
+    <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>Back to dashboard
+  </a>
 </div>
 {% endblock %}

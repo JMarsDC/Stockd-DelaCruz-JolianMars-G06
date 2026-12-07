@@ -1,0 +1,10 @@
+{% if messages %}
+  <div class="toasts" role="status">
+    {% for message in messages %}
+      <div class="toast {% if message.tags == 'error' %}error{% else %}success{% endif %}">
+        <svg class="icon" aria-hidden="true"><use href="{% if message.tags == 'error' %}#i-x-circle{% else %}#i-check-circle{% endif %}"></use></svg>
+        <span>{{ message }}</span>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
