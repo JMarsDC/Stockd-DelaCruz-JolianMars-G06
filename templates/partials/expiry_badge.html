@@ -1,0 +1,9 @@
+{% comment %}
+  Expiry status badge for an item.
+  Usage: {% include "partials/expiry_badge.html" with item=item %}
+{% endcomment %}
+{% if item.is_expired %}
+  <span class="badge expired"><svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>Expired</span>
+{% elif item.is_expiring_soon %}
+  <span class="badge soon"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>Expiring soon</span>
+{% endif %}

@@ -1,13 +1,44 @@
 {% extends "base.html" %}
-{% block title %}My Profile{% endblock %}
+{% block title %}My profile{% endblock %}
 {% block content %}
-<div class="container">
-  <h2>My Profile</h2>
-  <p><strong>Username:</strong> {{ profile_user.username }}</p>
-  <p><strong>Name:</strong> {{ profile_user.first_name }} {{ profile_user.last_name }}</p>
-  <p><strong>Email:</strong> {{ profile_user.email }}</p>
-  <p><strong>Contact number:</strong> {{ profile_user.contact_number|default:"Not set" }}</p>
-  <p><strong>Role:</strong> {{ profile_user.get_role_display|default:profile_user.role }}</p>
-  <a class="btn" href="{% url 'profile_edit' %}">Edit Profile</a>
+<div class="page-head">
+  <div>
+    <span class="eyebrow"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-user"></use></svg>Account</span>
+    <h1>My profile</h1>
+  </div>
+  <div class="head-actions">
+    <a class="btn btn-primary" href="{% url 'profile_edit' %}">
+      <svg class="icon" aria-hidden="true"><use href="#i-pencil"></use></svg>Edit profile
+    </a>
+  </div>
+</div>
+
+<div class="card card-narrow">
+  <div class="profile-head">
+    <span class="avatar avatar-lg" aria-hidden="true">{{ profile_user.username|first|upper }}</span>
+    <div>
+      <h2 style="font-size:1.35rem">{{ profile_user.first_name }} {{ profile_user.last_name }}</h2>
+      <span class="badge role" style="margin-top:6px">{{ profile_user.get_role_display|default:profile_user.role }}</span>
+    </div>
+  </div>
+  <dl class="detail-list">
+    <div class="detail-row">
+      <svg class="icon" aria-hidden="true"><use href="#i-id"></use></svg>
+      <dt>Username</dt><dd>{{ profile_user.username }}</dd>
+    </div>
+    <div class="detail-row">
+      <svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg>
+      <dt>Email</dt><dd>{{ profile_user.email }}</dd>
+    </div>
+    <div class="detail-row">
+      <svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg>
+      <dt>Contact number</dt>
+      {% if profile_user.contact_number %}<dd>{{ profile_user.contact_number }}</dd>{% else %}<dd class="is-empty">Not set</dd>{% endif %}
+    </div>
+    <div class="detail-row">
+      <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
+      <dt>Role</dt><dd>{{ profile_user.get_role_display|default:profile_user.role }}</dd>
+    </div>
+  </dl>
 </div>
 {% endblock %}
