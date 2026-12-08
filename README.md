@@ -1,5 +1,5 @@
 ## Live Deployment
-- **Deployment Link:** https://your-app-name.onrender.com
+- **Deployment Link:** https://stockd-umtj.onrender.com
 - **Hosting Platform:** Render (Web Service, Python 3, Gunicorn + WhiteNoise)
 - **Hosted Database:** Supabase (PostgreSQL via Session Pooler)
 
