@@ -1,53 +1,18 @@
-# Stockd
+## Live Deployment
+- **Deployment Link:** https://your-app-name.onrender.com
+- **Hosting Platform:** Render (Web Service, Python 3, Gunicorn + WhiteNoise)
+- **Hosted Database:** Supabase (PostgreSQL via Session Pooler)
 
-Pantry and stock inventory system built with Django and PostgreSQL (Supabase).
+## Test Accounts (Demo / Test Passwords Only)
+| Role | Username | Password |
+| :--- | :--- | :--- |
+| Admin | `JM` | `12345` |
+| Customer | `Mars` | `Mars12345` |
 
-## Core feature: Storage and item management
-Users create storages (pantry, refrigerator, freezer, store shelf) and add items
-inside them. Each item has a quantity, a unit, an optional expiry date and notes.
-Storages and items can be viewed, edited and deleted. Data is saved in Supabase,
-and every record is linked to the user who created it.
-
-- Customers see and manage only their own storages and items.
-- Admins see totals on their dashboard and a read-only list of all storages.
-- Items expiring within 7 days or already expired are flagged.
-
-## Standard features (Project Development 1)
-Registration, login/logout, role-based dashboards (admin and customer), user profile.
-
-## Tech stack
-Django (templates), PostgreSQL on Supabase, Python <version>
-
-## Setup
-1. Clone the repository: `git clone <repo url>`
-2. Create and activate a virtual environment:
-   `python -m venv .venv` then `.venv\Scripts\activate`
-3. Install packages: `pip install -r requirements.txt`
-4. Create a `.env` file next to `manage.py`:
-   SECRET_KEY=<any long random string>
-   DEBUG=True
-   ALLOWED_HOSTS=127.0.0.1,localhost
-   DB_NAME=postgres
-   DB_USER=<supabase user>
-   DB_PASSWORD=<supabase password>
-   DB_HOST=<supabase pooler host>
-   DB_PORT=5432
-5. Run migrations: `python manage.py migrate`
-6. Create an admin: `python manage.py createsuperuser`, then set its role to
-   admin in /django-admin/
-7. Start the server: `python manage.py runserver`
-
-## Running the tests
-With the virtual environment active and `.env` filled in:
-
-    python manage.py test
-
-Django creates a temporary test database, runs all tests (inventory and
-accounts), and removes it. The output should end with `OK`.
-To run one app only: `python manage.py test inventory`.
-
-## Git workflow
-main (stable) <- develop (integration) <- feature/<name> branches, merged by pull request.
-
-## Documentation Link
-https://docs.google.com/document/d/1lclBgEKXCdZsO3qSZCGaT2v8dj5rM4dy/edit#heading=h.og8zj9kdiytp
+## Deployment Steps Followed
+1. Created a PostgreSQL project on **Supabase** and copied the Session Pooler connection credentials (`DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`).
+2. Configured production settings in `stockd/settings.py` using `python-decouple` (`SECRET_KEY`, `DEBUG=False`, `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`), **WhiteNoise** (`CompressedManifestStaticFilesStorage`), and **Gunicorn**.
+3. Added `build.sh` to run `pip install -r requirements.txt`, `python manage.py collectstatic --no-input`, and `python manage.py migrate`.
+4. Created a Web Service on **Render** linked to the public GitHub repository's `main` branch with build command `chmod +x build.sh && ./build.sh` and start command `gunicorn stockd.wsgi:application`.
+5. Set all secret keys, database credentials, `DEBUG=False`, `ALLOWED_HOSTS`, and `CSRF_TRUSTED_ORIGINS` as environment variables on Render and deployed over HTTPS.
+6. Verified custom 404/403 pages, seeded sample storages and items, and verified both role test accounts on the live site.
